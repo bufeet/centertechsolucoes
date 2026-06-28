@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Center Tech | Soluções Avançadas em Tecnologia</title>
+    <!-- SEO Optimization -->
+    <meta name="description" content="Assistência técnica especializada de computadores, redes, backup em nuvem e servidores em Paulínia-SP. Atendimento residencial e contratos empresariais desde 2017.">
+    <meta name="keywords" content="assistência técnica paulínia, manutenção computadores paulínia, suporte de ti paulínia, servidores, backup em nuvem, conserto de notebook paulínia">
+    <meta name="author" content="Center Tech Soluções">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN (with Dark Mode Class configured) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#050505',
+                            dark: '#0d0d0d',
+                            gray: '#171717',
+                            lightgray: '#262626',
+                            green: '#10b981', // Emerald high tech accent
+                            glow: '#059669',
+                            tech: '#2563eb', // Electric Tech Blue
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow-pulse': 'glow 2s ease-in-out infinite alternate',
+                        'marquee': 'marquee 40s linear infinite',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { transform: 'scale(1)', opacity: 0.4 },
+                            '100%': { transform: 'scale(1.05)', opacity: 0.6 },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Theme Toggle State Lock Injection -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+
+    <style>
+        /* Custom dynamic variables for premium theme toggle transition */
+        :root {
+            --dot-color: rgba(16, 185, 129, 0.14); /* Beautiful premium light emerald grid */
+            --glow-opacity: 0.12;
+        }
+        .dark {
+            --dot-color: rgba(16, 185, 129, 0.08); /* Sophisticated dark theme tech grid */
+            --glow-opacity: 0.04;
+        }
+
+        /* Custom scrollbar matching active theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fafafa;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #262626;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+        
+        /* Premium Adaptive Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+            transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+        .dark .glass-panel {
+            background: rgba(13, 13, 13, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: none;
+        }
+        
+        .glow-hover:hover {
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.25);
+            border-color: rgba(16, 185, 129, 0.5);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Máscara de esvanecimento elíptico para a grade geométrica */
+        .dot-grid-mask {
+            mask-image: radial-gradient(ellipse 65% 55% at 50% 50%, #000 40%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 65% 55% at 50% 50%, #000 40%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-brand-black text-slate-800 dark:text-slate-100 font-sans antialiased overflow-x-hidden transition-colors duration-300">
+
+    <!-- Custom Toast Notification System (Replaces alert) -->
+    <div id="toast-container" class="fixed top-6 right-6 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- Floating High-Converting WhatsApp Badge -->
+    <a href="https://api.whatsapp.com/message/IMRS3ARYMHFDM1?text=Ol%C3%A1!%20Achei%20voc%C3%AAs%20pelo%20site.%20Preciso%20de%20um%20diagn%C3%B3stico%20de%20tecnologia." 
+       target="_blank" 
+       rel="noopener"
+       class="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-[#25D366] hover:bg-[#20ba5a] text-white px-5 py-4 rounded-full shadow-2xl hover:scale-105 transition duration-300 group font-medium"
+       aria-label="Falar com Especialista no WhatsApp">
+        <span class="absolute -top-1 -right-1 flex h-4 w-4">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-4 w-4 bg-emerald-400"></span>
+        </span>
+        <!-- WhatsApp Icon SVG -->
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.725 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.963C16.488 1.981 14.03 1.05 11.517 1.05c-5.44 0-9.864 4.37-9.869 9.803-.002 1.983.518 3.916 1.507 5.627L2.14 20.84l4.507-1.186zm11.23-7.53c-.3-.149-1.772-.875-2.043-.974-.271-.099-.468-.149-.665.149-.197.297-.765.974-.938 1.171-.173.197-.346.223-.646.074-.3-.149-1.265-.467-2.41-1.487-.89-.794-1.49-1.775-1.665-2.072-.173-.297-.018-.458.13-.606.134-.133.3-.347.45-.52.149-.173.197-.297.297-.495.099-.197.05-.371-.025-.52-.075-.149-.665-1.609-.912-2.204-.24-.579-.485-.501-.665-.51l-.567-.01c-.197 0-.518.074-.79.371-.271.297-1.037 1.014-1.037 2.474 0 1.46 1.062 2.87 1.21 3.069.149.198 2.09 3.193 5.064 4.479.708.306 1.26.489 1.691.626.712.226 1.36.194 1.872.118.571-.085 1.772-.724 2.02-1.42.247-.697.247-1.291.173-1.42-.075-.129-.272-.198-.57-.347z"/>
+        </svg>
+        <span class="text-sm font-semibold tracking-wide uppercase hidden sm:inline">Suporte Imediato</span>
+    </a>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 w-full z-40 glass-panel border-b border-slate-200/50 dark:border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#inicio" class="flex items-center gap-3 group">
+                <img src="https://images.builderservices.io/s/cdn/v1.0/i/m?url=https%3A%2F%2Fstorage.googleapis.com%2Fproduction-hostgator-brasil-v1-0-0%2F570%2F1625570%2FZ2lvzAEs%2Fdc432f30720c402f8955601e596601a4&methods=resize%2C500%2C5000" alt="Center Tech" class="w-10 h-10 object-contain rounded-lg shadow-sm group-hover:scale-105 transition-transform duration-300 dark:brightness-110">
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-xl tracking-wider text-slate-900 dark:text-white">CENTER TECH</span>
+                    <span class="text-[10px] tracking-[0.2em] uppercase text-brand-green font-medium">Soluções em TI</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-8">
+                <a href="#inicio" class="text-sm text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition duration-200">Início</a>
+                <a href="#servicos" class="text-sm text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition duration-200">Serviços</a>
+                <a href="#clientes" class="text-sm text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition duration-200">Nossos Clientes</a>
+                <a href="#sobre" class="text-sm text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition duration-200">Quem Somos</a>
+                <a href="#localizacao" class="text-sm text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition duration-200">Localização</a>
+                <a href="#contato" class="text-sm text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition duration-200">Fale Conosco</a>
+            </nav>
+
+            <!-- Quick WhatsApp Action CTA & Theme Toggle -->
+            <div class="flex items-center gap-3 sm:gap-4">
+                <!-- Premium Theme Switcher Button -->
+                <button onclick="toggleTheme()" class="p-2.5 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-brand-gray text-slate-600 dark:text-slate-300 transition duration-300 focus:outline-none" aria-label="Alterar Tema Visual">
+                    <!-- Sun Icon (Active when dark class is true) -->
+                    <svg class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                    </svg>
+                    <!-- Moon Icon (Active when dark class is false) -->
+                    <svg class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+
+                <a href="https://api.whatsapp.com/message/IMRS3ARYMHFDM1?text=Ol%C3%A1!%20Gostaria%20de%20un%20diagn%C3%B3stico%20dos%20meus%20computadores." 
+                   target="_blank" 
+                   rel="noopener"
+                   class="hidden sm:flex items-center gap-2 border border-brand-green/30 hover:border-brand-green bg-brand-green/10 hover:bg-brand-green/20 text-brand-green px-4 py-2.5 rounded-md text-xs uppercase tracking-wider font-semibold transition duration-300">
+                    <span class="w-2 h-2 rounded-full bg-brand-green animate-pulse"></span>
+                    Central de Suporte
+                </a>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white focus:outline-none" aria-label="Abrir Menu">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Modal -->
+    <div id="mobile-menu" class="fixed inset-0 z-30 bg-white/95 dark:bg-brand-black/95 backdrop-blur-xl hidden flex-col justify-center px-8 transition duration-300">
+        <nav class="flex flex-col gap-6 text-xl font-display text-center">
+            <a href="#inicio" class="mobile-nav-link text-slate-700 dark:text-slate-300 hover:text-brand-green transition">Início</a>
+            <a href="#servicos" class="mobile-nav-link text-slate-700 dark:text-slate-300 hover:text-brand-green transition">Serviços</a>
+            <a href="#clientes" class="mobile-nav-link text-slate-700 dark:text-slate-300 hover:text-brand-green transition">Nossos Clientes</a>
+            <a href="#sobre" class="mobile-nav-link text-slate-700 dark:text-slate-300 hover:text-brand-green transition">Quem Somos</a>
+            <a href="#localizacao" class="mobile-nav-link text-slate-700 dark:text-slate-300 hover:text-brand-green transition">Localização</a>
+            <a href="#contato" class="mobile-nav-link text-slate-700 dark:text-slate-300 hover:text-brand-green transition">Fale Conosco</a>
+        </nav>
+        <div class="mt-12 flex flex-col gap-4 max-w-xs mx-auto w-full">
+            <button onclick="toggleTheme(); document.getElementById('close-menu-btn').click();" class="w-full bg-slate-100 dark:bg-brand-gray border border-slate-200 dark:border-white/10 text-slate-800 dark:text-slate-200 font-semibold py-3.5 rounded-md text-center transition">
+                Alterar Tema Visual
+            </button>
+            <a href="https://api.whatsapp.com/message/IMRS3ARYMHFDM1" target="_blank" class="w-full bg-brand-green hover:bg-emerald-600 text-brand-black font-bold py-3.5 rounded-md text-center transition">
+                Chamar no WhatsApp
+            </a>
+            <button id="close-menu-btn" class="text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 text-sm py-2">Voltar ao site</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative pt-32 pb-24 md:py-40 flex items-center justify-center overflow-hidden min-h-screen">
+        <!-- Abstract Background Ambient Lights -->
+        <div class="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-brand-green/[0.08] dark:bg-brand-green/5 blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[450px] h-[450px] rounded-full bg-brand-tech/[0.08] dark:bg-brand-tech/5 blur-[150px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10 w-full">
+            
+            <!-- Hero Copywriting (Left Column) -->
+            <div class="lg:col-span-7 flex flex-col justify-center text-center lg:text-left">
+                <!-- Trust Badge -->
+                <div class="inline-flex items-center gap-2 bg-slate-100 dark:bg-brand-gray border border-slate-200 dark:border-white/5 rounded-full px-4 py-1.5 self-center lg:self-start mb-6">
+                    <span class="flex h-2 w-2 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-green opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-green"></span>
+                    </span>
+                    <span class="text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400">Atendimento de Alta Precisão desde 2017</span>
+                </div>
+                
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white mb-6 leading-[1.1]">
+                    Performance máxima para a tecnologia da sua <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-green via-emerald-400 to-cyan-400">empresa.</span>
+                </h1>
+                
+                <p class="text-slate-600 dark:text-slate-400 text-lg md:text-xl font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                    Diagnósticos ultraprecisos, segurança de redes corporativas, servidores blindados e backup em nuvem de ponta a ponta. A assistência de elite que Paulínia e região confiam.
+                </p>
+                
+                <!-- CTA buttons with intense design -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="https://api.whatsapp.com/message/IMRS3ARYMHFDM1?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20suporte%20t%C3%A9cnico%20imediato." 
+                       target="_blank" 
+                       rel="noopener"
+                       class="glow-hover bg-brand-green hover:bg-emerald-500 text-brand-black font-semibold px-8 py-4 rounded-md tracking-wider uppercase text-sm transition duration-300 flex items-center justify-center gap-3">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        Suporte de Elite Imediato
+                    </a>
+                    <a href="#diagnostico" 
+                       class="bg-slate-200 hover:bg-slate-300 dark:bg-brand-gray dark:hover:bg-brand-lightgray border border-slate-300/60 dark:border-white/10 text-slate-800 dark:text-white font-semibold px-8 py-4 rounded-md tracking-wider uppercase text-sm transition duration-300 flex items-center justify-center gap-2">
+                        Simular Triagem TI
+                    </a>
+                </div>
+                
+                <!-- Floating Stats indicators -->
+                <div class="grid grid-cols-3 gap-6 pt-12 mt-12 border-t border-slate-200 dark:border-white/5 max-w-md mx-auto lg:mx-0">
+                    <div>
+                        <span class="block font-display text-2xl font-bold text-slate-900 dark:text-white tracking-tight">2017</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-500 uppercase tracking-wider">No Mercado</span>
+                    </div>
+                    <div>
+                        <span class="block font-display text-2xl font-bold text-slate-900 dark:text-white tracking-tight">+16</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-500 uppercase tracking-wider">Marcas Parceiras</span>
+                    </div>
+                    <div>
+                        <span class="block font-display text-2xl font-bold text-slate-900 dark:text-white tracking-tight">100%</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-505 uppercase tracking-wider">Agilidade em Paulínia</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Dynamic Interactive Terminal Component (Right Column - inspired by x.ai) -->
+            <div id="diagnostico" class="lg:col-span-5 w-full flex flex-col">
+                <div class="w-full glass-panel rounded-xl shadow-2xl overflow-hidden border border-slate-200 dark:border-white/10 transition-all duration-500" id="terminal-wrapper">
+                    <!-- Terminal Top Bar -->
+                    <div class="bg-slate-200/80 dark:bg-brand-dark px-4 py-3 flex items-center justify-between border-b border-slate-300/50 dark:border-white/5">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+                        </div>
+                        <span class="text-[10px] font-mono tracking-widest text-slate-500 uppercase">Center Tech - Triagem.sh</span>
+                        <div class="w-4"></div>
+                    </div>
+                    
+                    <!-- Terminal Output screen -->
+                    <div class="p-6 font-mono text-xs sm:text-sm text-slate-800 dark:text-slate-300 h-80 overflow-y-auto flex flex-col gap-2.5 bg-white dark:bg-brand-black" id="terminal-body">
+                        <!-- Container exclusivo para logs dinâmicos para evitar destruição de botões no reset -->
+                        <div id="terminal-logs" class="flex flex-col gap-2.5">
+                            <p class="text-slate-400 dark:text-slate-500"># Iniciando simulador de triagem Center Tech v1.9...</p>
+                            <p class="text-brand-green">[OK] Módulos de engenharia computacional carregados.</p>
+                            <p class="text-slate-600 dark:text-slate-400">Escolha o seu principal obstáculo atual abaixo:</p>
+                        </div>
+                        
+                        <!-- Dynamic Options triggers inside Terminal -->
+                        <div class="grid grid-cols-1 gap-2 pt-3" id="terminal-options">
+                            <button onclick="runTriage('lentidao')" class="text-left w-full p-2.5 rounded border border-slate-200 dark:border-white/5 hover:border-brand-green/40 hover:bg-brand-green/5 text-slate-700 dark:text-slate-300 hover:text-brand-green dark:hover:text-brand-green transition group flex items-center justify-between">
+                                <span>1. Computador/Notebook lento ou superaquecendo</span>
+                                <span class="text-brand-green opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+                            </button>
+                            <button onclick="runTriage('rede')" class="text-left w-full p-2.5 rounded border border-slate-200 dark:border-white/5 hover:border-brand-tech/40 hover:bg-brand-tech/5 text-slate-700 dark:text-slate-300 hover:text-brand-tech dark:hover:text-brand-tech transition group flex items-center justify-between">
+                                <span>2. Instabilidade na rede ou infraestrutura física</span>
+                                <span class="text-brand-tech opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+                            </button>
+                            <button onclick="runTriage('backup')" class="text-left w-full p-2.5 rounded border border-slate-200 dark:border-white/5 hover:border-amber-500/40 hover:bg-amber-500/5 text-slate-700 dark:text-slate-300 hover:text-amber-500 dark:hover:text-amber-400 transition group flex items-center justify-between">
+                                <span>3. Sem backup confiável / Risco de perda de dados</span>
+                                <span class="text-amber-500 dark:text-amber-400 opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+                            </button>
+                            <button onclick="runTriage('empresa')" class="text-left w-full p-2.5 rounded border border-slate-200 dark:border-white/5 hover:border-purple-500/40 hover:bg-purple-500/5 text-slate-700 dark:text-slate-300 hover:text-purple-500 dark:hover:text-purple-400 transition group flex items-center justify-between">
+                                <span>4. Suporte mensal corporativo / Servidores</span>
+                                <span class="text-purple-500 dark:text-purple-400 opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Terminal Action Trigger Footer -->
+                    <div class="p-4 bg-slate-100 dark:bg-brand-dark border-t border-slate-200 dark:border-white/5 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-505 font-mono">Status: Aguardando entrada</span>
+                        <button onclick="resetTerminal()" class="text-[11px] text-brand-green font-mono hover:underline uppercase tracking-wider font-semibold focus:outline-none hidden" id="terminal-reset-btn">Resetar Triage</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Clients Carousel Section -->
+    <section id="clientes" class="py-16 bg-slate-100/50 dark:bg-brand-dark/50 border-y border-slate-200 dark:border-white/5 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 mb-8 text-center lg:text-left flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white tracking-wider uppercase">Grandes Marcas Confiando na Center Tech</h3>
+                <p class="text-sm text-slate-505 mt-1">Garantindo uptime máximo e segurança para empresas de destaque desde 2017.</p>
+            </div>
+            <a href="https://api.whatsapp.com/message/IMRS3ARYMHFDM1?text=Ol%C3%A1!%20Trabalho%20em%20uma%20empresa%20e%20gostaria%20de%20saber%20como%20funciona%20o%20suporte%20mensal." 
+               target="_blank" 
+               class="text-xs text-brand-green font-mono uppercase tracking-widest hover:underline flex items-center gap-1.5 justify-center">
+                Seja um parceiro de TI →
+            </a>
+        </div>
+        
+        <!-- Continuous Infinite Logo Slider -->
+        <div class="relative w-full overflow-hidden flex items-center">
+            <!-- Left & Right Shadows to simulate dynamic fade out -->
+            <div class="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-slate-50 dark:from-brand-black to-transparent z-10 pointer-events-none"></div>
+            <div class="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-slate-50 dark:from-brand-black to-transparent z-10 pointer-events-none"></div>
+            
+            <!-- Scrolling Marquee Inner Container (Altura expandida de py-4 para py-6 sm:py-8) -->
+            <div class="flex gap-16 animate-marquee whitespace-nowrap py-6 sm:py-8">
+                <!-- Client Logos Set 1 (Altura ampliada para h-14 sm:h-16 md:h-20 para plena legibilidade corporativa) -->
+                <div class="flex items-center gap-16 shrink-0">
+                    <img src="https://images.builderservices.io/s/cdn/v1.0/i/m?url=https%3A%2F%2Fstorage.googleapis.com%2Fproduction-hostgator-brasil-v1-0-0%2F570%2F1625570%2FZ2lvzAEs%2F77377d95a59449f78466dd5eb8c38f33&methods=resize%2C60%2C5000" alt="Attiva" class="h-14 sm:h-16 md:h-20 opacity-70 hover:opacity-100 transition duration-300 filter dark:brightness-110">
+                    <img src="https://images.builderservices.io/s/cdn/v1.0/i/m?url=https%3A%2F%2Fstorage.googleapis.com%2Fproduction-hostgator-brasil-v1-0-0%2F570%2F1625570%2FZ2lvzAEs%2F4d12fe9b3b874db1ad65545562a19ab8&methods=resize%2C60%2C5000" alt="Jola" class="h-14 sm:h-16 md:h-20 opacity-70 hover:opacity-100 transition duration-300 filter dark:brightness-110">
+                    <img src="https://images.builderservices.io/s/cdn/v1.0/i/m?url=https%3A%2F%2Fstorage.googleapis.com%2Fproduction-hostgator-brasil-v1-0-0%2F570%2F1625570%2FZ2lvzAEs%2F81dbe38454ae4f36865db84ff7ebb15d&methods=resize%2C60%2C5000" alt="Levefort" class="h-14 sm:h-16 md:h-20 opacity-70 hover:opacity-100 transition duration-300 filter dark:brightness-110">
+                    <img src="https://images.builderservices.io/s/cdn/v1.0/i/m?url=https%3A%2F%2Fstorage.googleapis.com%2Fproduction-hostgator-brasil-v1-0-0%2F570%2F1625570%2FZ2lvzAEs%2F16332478ad324d58be6a6fb572149280&methods=resize%2C60%2C5000" alt="Attractive Auto Peças" class="h-14 sm:h-16 md:h-20 opacity-70 hover:opacity-100 transition duration-300 filter dark:brightness-110">
+                    <img src="https://images.builderservices.io/s/cdn/v1.0/i/m?url=https%3A%2F%2Fstorage.googleapis.com%2Fproduction-hostgator-brasil-v1-0-0%2F570%2F1625570%2FZ2lvzAEs%2Fba799f4d6d9d4c29946d751c8a065ab5&methods=resize%2C60%2C5000" alt="Auto Posto Maioral" class="h-14 sm:h-16 md:h-20 opacity-70 hover:opacity-100 transition duration-300 filter dark:brightness-110">
+                    <img src="https://images.builderservices.io/s/cdn/v1.0/i/m?url=https%3A%2F%2Fstorage.googleapis.com%2Fproduction-hostgator-brasil-v1-0-0%2F570%2F1625570%2FZ2lvzAEs%2Fef719b3cfa834a95894ea8f3fbb653eb&methods=resize%2C60%2C5000" alt="ICC Grupo" class="h-14 sm:h-16 md:h-20 opacity-70 hover:opacity-100 transition duration-300 filter dark:brightness-110">
+                    <img src="https://images.builderservices.io/s/cdn/v1.0/i/m?url=https%3A%2F%2Fstorage.googleapis.com%2Fproduction-hostgator-brasil-v1-0-0%2F570%2F1625570%2FZ2lvzAEs%2F63baa7e5d86b4461ba22176fe1649883&methods=resize%2C60%2C5000" alt="Sigma" class="h-14 sm:h-16 md:h-20 opacity-70 hover:opacity-100 transition duration-300 filter dark:brightness-110">
+                    <img src="https://images.builderservices.io/s/cdn/v1.0/i/m?url=https%3A%2F%2Fstorage.googleapis.com%2Fproduction-hostgator-brasil-v1-0-0%2F570%2F1625570%2FZ2lvzAEs%2Fcecb31cc6d4d4b619ea0a3e67c316709&methods=resize%2C60%2C5000" alt="Santa Izabel Casa & Construção" class="h-14 sm:h-16 md:h-20 opacity-70 hover:opacity-100 transition duration-300 filter dark:brightness-110">
+                </div>
+                <!-- Client Logos Set 2 (Duplicado para efeito contínuo infinito) -->
+                <div class="flex items-center gap-16 shrink-0">
+                    <img src="https://images.builderservices.io/s/cdn/v1.0/i/m?url=https%3A%2F%2Fstorage.googleapis.com%2Fproduction-hostgator-brasil-v1-0-0%2F570%2F1625570%2FZ2lvzAEs%2F14272e18f074456db9961e947b7c956c&methods=resize%2C60%2C5000" alt="Helena Transportes" class="h-18 sm:h-16 md:h-20 opacity-70 hover:opacity-100 transition duration-300 filter dark:brightness-110">
+                    <img src="https://images.builderservices.io/s/cdn/v1.0/i/m?url=https%3A%2F%2Fstorage.googleapis.com%2Fproduction-hostgator-brasil-v1-0-0%2F570%2F1625570%2FZ2lvzAEs%2Fbd80e88299a4471ba5587c44a41f42d4&methods=resize%2C60%2C5000" alt="Planalto Parafusos" class="h-14 sm:h-16 md:h-20 opacity-70 hover:opacity-100 transition duration-300 filter dark:brightness-110">
+                    <img src="https://images.builderservices.io/s/cdn/v1.0/i/m?url=https%3A%2F%2Fstorage.googleapis.com%2Fproduction-hostgator-brasil-v1-0-0%2F570%2F1625570%2FZ2lvzAEs%2F67196d48d14145d491fc41f339c0ee22&methods=resize%2C60%2C5000" alt="Casa dos Reparos" class="h-14 sm:h-16 md:h-20 opacity-70 hover:opacity-100 transition duration-300 filter dark:brightness-110">
+                    <img src="https://images.builderservices.io/s/cdn/v1.0/i/m?url=https%3A%2F%2Fstorage.googleapis.com%2Fproduction-hostgator-brasil-v1-0-0%2F570%2F1625570%2FZ2lvzAEs%2F4a09562e7a494a02910a59be45e53136&methods=resize%2C60%2C5000" alt="Odonto Company" class="h-14 sm:h-16 md:h-20 opacity-70 hover:opacity-100 transition duration-300 filter dark:brightness-110">
+                    <img src="https://images.builderservices.io/s/cdn/v1.0/i/m?url=https%3A%2F%2Fstorage.googleapis.com%2Fproduction-hostgator-brasil-v1-0-0%2F570%2F1625570%2FZ2lvzAEs%2F41aff005eeac41029a421e3f8fd8b34e&methods=resize%2C60%2C5000" alt="Luchi Esquadrias" class="h-14 sm:h-16 md:h-20 opacity-70 hover:opacity-100 transition duration-300 filter dark:brightness-110">
+                    <img src="https://images.builderservices.io/s/cdn/v1.0/i/m?url=https%3A%2F%2Fstorage.googleapis.com%2Fproduction-hostgator-brasil-v1-0-0%2F570%2F1625570%2FZ2lvzAEs%2Fd5fcacd8eac1471b86107ba8214986d2&methods=resize%2C60%2C5000" alt="GSSO" class="h-14 sm:h-16 md:h-20 opacity-70 hover:opacity-100 transition duration-300 filter dark:brightness-110">
+                    <img src="https://images.builderservices.io/s/cdn/v1.0/i/m?url=https%3A%2F%2Fstorage.googleapis.com%2Fproduction-hostgator-brasil-v1-0-0%2F570%2F1625570%2FZ2lvzAEs%2F3a2bade7a83f436887e91e50ec9334cc&methods=resize%2C60%2C5000" alt="Flyver" class="h-14 sm:h-16 md:h-20 opacity-70 hover:opacity-100 transition duration-300 filter dark:brightness-110">
+                    <img src="https://images.builderservices.io/s/cdn/v1.0/i/m?url=https%3A%2F%2Fstorage.googleapis.com%2Fproduction-hostgator-brasil-v1-0-0%2F570%2F1625570%2FZ2lvzAEs%2F60708a31384041f09fd67937d4599319&methods=resize%2C60%2C5000" alt="Igreja Central" class="h-14 sm:h-16 md:h-20 opacity-70 hover:opacity-100 transition duration-300 filter dark:brightness-110">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials / Avaliações Google Section -->
+    <section id="avaliacoes" class="py-24 relative bg-slate-50 dark:bg-brand-black transition-colors duration-300 overflow-hidden border-b border-slate-200 dark:border-white/5">
+        <!-- Abstract Background Ambient Lights -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-brand-green/[0.04] dark:bg-brand-green/[0.02] blur-[150px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-green">Prova Social & Transparência</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-4 mb-4">
+                    O que dizem os nossos clientes no Google
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
+                    Compromisso absoluto com a qualidade técnica, rapidez e honestidade em todos os orçamentos prestados.
+                </p>
+                
+                <!-- Google Rating Badge -->
+                <div class="inline-flex items-center gap-3 bg-white dark:bg-brand-gray border border-slate-200 dark:border-white/5 rounded-full px-5 py-2 mt-6 shadow-sm">
+                    <!-- Google Colorful G Logo -->
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l3.66-2.85z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.85c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-display font-bold text-sm text-slate-900 dark:text-white">4.9</span>
+                        <div class="flex text-amber-400">
+                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                        </div>
+                    </div>
+                    <span class="text-xs text-slate-500 dark:text-slate-400 font-semibold font-mono uppercase tracking-wider">Avaliações</span>
+                </div>
+            </div>
+
+            <!-- Testimonials Grid Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                
+                <!-- Testimonial 1: Danilo Lopes -->
+                <div class="glass-panel p-6 sm:p-8 rounded-xl hover:bg-slate-100/60 dark:hover:bg-brand-gray/80 transition duration-300 group glow-hover flex flex-col justify-between relative">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-brand-green/[0.02] dark:bg-brand-green/[0.01] rounded-bl-full pointer-events-none"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-green/20 to-emerald-500/20 flex items-center justify-center border border-brand-green/30 shrink-0">
+                                    <span class="font-display font-bold text-xs text-brand-green">DL</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-display font-bold text-slate-900 dark:text-white text-sm tracking-wide">Danilo Lopes</h4>
+                                    <span class="text-[10px] text-brand-green font-mono uppercase tracking-wider">Cliente Verificado</span>
+                                </div>
+                            </div>
+                            <div class="flex text-amber-400">
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm italic leading-relaxed">
+                            "Melhor profissional que já vi ... Atencioso e honesto com seus orçamentos.. Inclusive com trabalho impecável super recomendo 🚀"
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2: Tiago Mendes Senerini -->
+                <div class="glass-panel p-6 sm:p-8 rounded-xl hover:bg-slate-100/60 dark:hover:bg-brand-gray/80 transition duration-300 group glow-hover flex flex-col justify-between relative">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-brand-green/[0.02] dark:bg-brand-green/[0.01] rounded-bl-full pointer-events-none"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-green/20 to-emerald-500/20 flex items-center justify-center border border-brand-green/30 shrink-0">
+                                    <span class="font-display font-bold text-xs text-brand-green">TS</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-display font-bold text-slate-900 dark:text-white text-sm tracking-wide">Tiago Mendes Senerini</h4>
+                                    <span class="text-[10px] text-brand-green font-mono uppercase tracking-wider">Cliente Verificado</span>
+                                </div>
+                            </div>
+                            <div class="flex text-amber-400">
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm italic leading-relaxed">
+                            "Muito atenciosos, tive a oportunidade de trabalhar com um deles em uma outra empresa, enfim, levei meu computador para um orçamento...espero que não fique tão caro....mas confio no trabalho deles...."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3: Hayner Maia -->
+                <div class="glass-panel p-6 sm:p-8 rounded-xl hover:bg-slate-100/60 dark:hover:bg-brand-gray/80 transition duration-300 group glow-hover flex flex-col justify-between relative">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-brand-green/[0.02] dark:bg-brand-green/[0.01] rounded-bl-full pointer-events-none"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-green/20 to-emerald-500/20 flex items-center justify-center border border-brand-green/30 shrink-0">
+                                    <span class="font-display font-bold text-xs text-brand-green">HM</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-display font-bold text-slate-900 dark:text-white text-sm tracking-wide">Hayner Maia</h4>
+                                    <span class="text-[10px] text-brand-green font-mono uppercase tracking-wider">Cliente Verificado</span>
+                                </div>
+                            </div>
+                            <div class="flex text-amber-400">
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm italic leading-relaxed">
+                            "Ótimo atendimento extremamente técnicos rápidos e anteciosos . Preço justo e de extrema honestidade . Super indico !"
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Testimonial 4: Wenderson Tinorio -->
+                <div class="glass-panel p-6 sm:p-8 rounded-xl hover:bg-slate-100/60 dark:hover:bg-brand-gray/80 transition duration-300 group glow-hover flex flex-col justify-between relative">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-brand-green/[0.02] dark:bg-brand-green/[0.01] rounded-bl-full pointer-events-none"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-green/20 to-emerald-500/20 flex items-center justify-center border border-brand-green/30 shrink-0">
+                                    <span class="font-display font-bold text-xs text-brand-green">WT</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-display font-bold text-slate-900 dark:text-white text-sm tracking-wide">Wenderson Tinorio</h4>
+                                    <span class="text-[10px] text-brand-green font-mono uppercase tracking-wider">Cliente Verificado</span>
+                                </div>
+                            </div>
+                            <div class="flex text-amber-400">
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm italic leading-relaxed">
+                            "Excelente trabalho feito pela Center tech. Rápidos, cuidadosos e com um valor justo pelo trabalho entregue. Recomendo fortemente para quem for realizar manutenção de Notebooks."
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicos" class="py-24 relative bg-slate-50 dark:bg-brand-black transition-colors duration-300 overflow-hidden">
+        <!-- Grade Geométrica Sutil de Fundo (Dot Grid) - Adaptive Color via CSS Variable -->
+        <div class="absolute inset-0 pointer-events-none dot-grid-mask z-0 dot-grid-bg" 
+             style="background-size: 24px 24px;">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-green">Sistemas & Infraestrutura</span>
+                <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900 dark:text-white mt-4 mb-6">
+                    Soluções de engenharia integradas em hardware e rede.
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 text-base md:text-lg">
+                    Seu parque de máquinas operando com confiabilidade máxima. Eliminamos gargalos técnicos, mitigamos riscos de segurança e aceleramos a produtividade do seu time.
+                </p>
+            </div>
+
+            <!-- Custom Interactive Tab Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Card 1: Suporte Técnico & Contratos Empresariais -->
+                <div class="glass-panel p-8 rounded-xl hover:bg-slate-100/60 dark:hover:bg-brand-gray/80 transition duration-300 group glow-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-lg bg-brand-green/10 flex items-center justify-center text-brand-green mb-6 group-hover:scale-105 transition duration-300">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white tracking-wide mb-3">Suporte Técnico Empresarial</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                            Contratos mensais flexíveis sob medida para sua empresa. Horas técnicas inclusas, suporte preventivo constante, acesso remoto imediato e técnico presencial sem tarifas extras surpresa.
+                        </p>
+                    </div>
+                    <a href="https://api.whatsapp.com/message/IMRS3ARYMHFDM1?text=Quero%20saber%20mais%20sobre%20os%20Contratos%20de%20Suporte%20Corporativo." 
+                       target="_blank" 
+                       class="text-xs text-brand-green font-mono uppercase tracking-widest font-semibold hover:underline flex items-center gap-1.5 mt-2">
+                        Verificar Contratos →
+                    </a>
+                </div>
+
+                <!-- Card 2: Assistência Avançada & Montagem -->
+                <div class="glass-panel p-8 rounded-xl hover:bg-slate-100/60 dark:hover:bg-brand-gray/80 transition duration-300 group glow-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-lg bg-brand-green/10 flex items-center justify-center text-brand-green mb-6 group-hover:scale-105 transition duration-300">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m21-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white tracking-wide mb-3">Assistência Avançada & Montagem</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                            Diagnóstico aprofundado de falhas em placas, chips e componentes eletrônicos. Projetamos e montamos computadores de alto desempenho adequados ao uso corporativo, modelagem 3D ou home-office.
+                        </p>
+                    </div>
+                    <a href="https://api.whatsapp.com/message/IMRS3ARYMHFDM1?text=Preciso%20de%20assist%C3%AAncia%20t%C3%A9cnica%20ou%20montagem%20de%20PC%20customizado." 
+                       target="_blank" 
+                       class="text-xs text-brand-green font-mono uppercase tracking-widest font-semibold hover:underline flex items-center gap-1.5 mt-2">
+                        Agendar Diagnóstico →
+                    </a>
+                </div>
+
+                <!-- Card 3: Reparos de Notebook -->
+                <div class="glass-panel p-8 rounded-xl hover:bg-slate-100/60 dark:hover:bg-brand-gray/80 transition duration-300 group glow-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-lg bg-brand-green/10 flex items-center justify-center text-brand-green mb-6 group-hover:scale-105 transition duration-300">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white tracking-wide mb-3">Engenharia em Notebooks</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                            Reparos em placas de todas as marcas (Dell, Lenovo, HP, Apple). Troca de telas, baterias originais, teclados, recuperação física de carcaças estruturais quebradas e otimização total de hardware interno.
+                        </p>
+                    </div>
+                    <a href="https://api.whatsapp.com/message/IMRS3ARYMHFDM1?text=Gostaria%20de%20un%20or%C3%A7amento%20para%20reparo%20de%20notebook." 
+                       target="_blank" 
+                       class="text-xs text-brand-green font-mono uppercase tracking-widest font-semibold hover:underline flex items-center gap-1.5 mt-2">
+                        Orçamento Notebook →
+                    </a>
+                </div>
+
+                <!-- Card 4: Infraestrutura de Redes -->
+                <div class="glass-panel p-8 rounded-xl hover:bg-slate-100/60 dark:hover:bg-brand-gray/80 transition duration-300 group glow-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-lg bg-brand-green/10 flex items-center justify-center text-brand-green mb-6 group-hover:scale-105 transition duration-300">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white tracking-wide mb-3">Cabeamento estruturado & Redes</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                            Projetamos topologias de rede seguras, cabeadas de alta qualidade, roteadores corporativos Wi-Fi Mesh e organização extrema de racks estruturais. Máxima atenuação de gargalos de rede.
+                        </p>
+                    </div>
+                    <a href="https://api.whatsapp.com/message/IMRS3ARYMHFDM1?text=Minha%20empresa%20precisa%20melhorar%20a%20infraestrutura%20de%20redes." 
+                       target="_blank" 
+                       class="text-xs text-brand-green font-mono uppercase tracking-widest font-semibold hover:underline flex items-center gap-1.5 mt-2">
+                        Otimizar Minha Rede →
+                    </a>
+                </div>
+
+                <!-- Card 5: Servidores Windows Server -->
+                <div class="glass-panel p-8 rounded-xl hover:bg-slate-100/60 dark:hover:bg-brand-gray/80 transition duration-300 group glow-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-lg bg-brand-green/10 flex items-center justify-center text-brand-green mb-6 group-hover:scale-105 transition duration-300">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white tracking-wide mb-3">Servidores & Administração de TI</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                            Implantação e gestão de servidores Windows Server. Configurações críticas de Active Directory (AD), DNS corporativo, DHCP controlado, VPN segura e políticas avançadas de segurança de acessos.
+                        </p>
+                    </div>
+                    <a href="https://api.whatsapp.com/message/IMRS3ARYMHFDM1?text=Solicito%20consultoria%20especializada%20para%20servidores%20ou%20Active%20Directory." 
+                       target="_blank" 
+                       class="text-xs text-brand-green font-mono uppercase tracking-widest font-semibold hover:underline flex items-center gap-1.5 mt-2">
+                        Configurar Servidor →
+                    </a>
+                </div>
+
+                <!-- Card 6: Backup em Nuvem e Hospedagem -->
+                <div class="glass-panel p-8 rounded-xl hover:bg-slate-100/60 dark:hover:bg-brand-gray/80 transition duration-300 group glow-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-lg bg-brand-green/10 flex items-center justify-center text-brand-green mb-6 group-hover:scale-105 transition duration-300">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white tracking-wide mb-3">Backup Blindado em Nuvem</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                            Nossa solução própria de backup em nuvem automática. Protegemos arquivos corporativos cruciais, bancos de dados complexos (SQL, Oracle), compatível com servidores e ambientes de virtualização inteiros.
+                        </p>
+                    </div>
+                    <a href="https://api.whatsapp.com/message/IMRS3ARYMHFDM1?text=Quero%20proteger%20meus%20dados%20com%20o%20Backup%20em%20Nuvem%20da%20Center%20Tech." 
+                       target="_blank" 
+                       class="text-xs text-brand-green font-mono uppercase tracking-widest font-semibold hover:underline flex items-center gap-1.5 mt-2">
+                        Blindar Meus Dados →
+                    </a>
+                </div>
+
+                <!-- Card 7: Venda de Ativos de TI -->
+                <div class="glass-panel p-8 rounded-xl hover:bg-slate-100/60 dark:hover:bg-brand-gray/80 transition duration-300 group glow-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-lg bg-brand-green/10 flex items-center justify-center text-brand-green mb-6 group-hover:scale-105 transition duration-300">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white tracking-wide mb-3">Comércio de Periféricos & Computadores</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                            Fornecemos computadores corporativos montados, notebooks empresariais, periféricos de qualidade (monitores, teclados, impressoras e mouses) com plena garantia local direto conosco.
+                        </p>
+                    </div>
+                    <a href="https://api.whatsapp.com/message/IMRS3ARYMHFDM1?text=Desejo%20um%20or%C3%A7amento%20para%20aquisi%C3%A7%C3%A3o%20de%20computadores%20ou%20perif%C3%A9ricos." 
+                       target="_blank" 
+                       class="text-xs text-brand-green font-mono uppercase tracking-widest font-semibold hover:underline flex items-center gap-1.5 mt-2">
+                        Cotar Equipamentos →
+                    </a>
+                </div>
+
+                <!-- Card 8: Registro & Hospedagem -->
+                <div class="glass-panel p-8 rounded-xl hover:bg-slate-100/60 dark:hover:bg-brand-gray/80 transition duration-300 group glow-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-lg bg-brand-green/10 flex items-center justify-center text-brand-green mb-6 group-hover:scale-105 transition duration-300">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white tracking-wide mb-3">Domínios & Hospedagem Web</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                            Registre seu domínio personalizado corporativo de forma profissional. Estrutura de servidores robustos para hospedagem de sites e e-mails de alta performance, com criptografia SSL ativa.
+                        </p>
+                    </div>
+                    <a href="https://api.whatsapp.com/message/IMRS3ARYMHFDM1?text=Desejo%20uma%20estrutura%20de%20dom%C3%ADnio%20e%20e-mails%20profissionais." 
+                       target="_blank" 
+                       class="text-xs text-brand-green font-mono uppercase tracking-widest font-semibold hover:underline flex items-center gap-1.5 mt-2">
+                        Hospedar Meu Site →
+                    </a>
+                </div>
+
+                <!-- Card 9: Manutenção de Smartphones -->
+                <div class="glass-panel p-8 rounded-xl hover:bg-slate-100/60 dark:hover:bg-brand-gray/80 transition duration-300 group glow-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-lg bg-brand-green/10 flex items-center justify-center text-brand-green mb-6 group-hover:scale-105 transition duration-300">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white tracking-wide mb-3">Assistência Técnica de Smartphones</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                            Diagnósticos e intervenções precisas em celulares (iPhones, Samsung, Xiaomi, Motorola). Substituição expressa de baterias oxidadas, conectores, restauração de sistema operacional e telas.
+                        </p>
+                    </div>
+                    <a href="https://api.whatsapp.com/message/IMRS3ARYMHFDM1?text=Preciso%20de%20assist%C3%AAncia%20t%C3%A9cnica%20para%20meu%20smartphone." 
+                       target="_blank" 
+                       class="text-xs text-brand-green font-mono uppercase tracking-widest font-semibold hover:underline flex items-center gap-1.5 mt-2">
+                        Troca de Tela/Celular →
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Support Calculator / Estimator -->
+    <section class="py-20 bg-slate-100/50 dark:bg-brand-dark/50 border-y border-slate-200 dark:border-white/5 relative">
+        <div class="absolute inset-0 bg-brand-tech/[0.01] pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-tech">Simulador Corporativo</span>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold mt-2 text-slate-900 dark:text-white">Quanto custa prevenir falhas no seu negócio?</h3>
+                <p class="text-slate-550 dark:text-slate-400 text-sm mt-1">Estime as demandas operacionais de sua estrutura e veja os benefícios estratégicos inclusos instantaneamente.</p>
+            </div>
+
+            <!-- Interactive Widget Layout -->
+            <div class="glass-panel p-8 rounded-xl border border-slate-200 dark:border-white/10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                
+                <!-- Left controls (Inputs) -->
+                <div class="md:col-span-7 flex flex-col gap-6">
+                    <div>
+                        <label for="machines-slider" class="flex justify-between text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                            <span>Quantidade de Máquinas (PCs/Notebooks):</span>
+                            <span class="text-brand-green font-mono font-bold" id="machines-val">5 unidades</span>
+                        </label>
+                        <input type="range" id="machines-slider" min="1" max="50" value="5" class="w-full accent-brand-green cursor-pointer h-1.5 bg-slate-200 dark:bg-brand-lightgray rounded-lg">
+                    </div>
+                    
+                    <div class="flex flex-col gap-3">
+                        <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Infraestruturas Críticas Necessárias:</span>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <label class="flex items-center gap-2.5 bg-slate-100 dark:bg-brand-gray border border-slate-200 dark:border-white/5 rounded-md px-4 py-3 cursor-pointer select-none flex-1 hover:border-brand-tech/30 transition">
+                                <input type="checkbox" id="check-servidores" class="w-4.5 h-4.5 accent-brand-tech rounded">
+                                <span class="text-xs text-slate-600 dark:text-slate-300">Servidor Ativo</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-slate-100 dark:bg-brand-gray border border-slate-200 dark:border-white/5 rounded-md px-4 py-3 cursor-pointer select-none flex-1 hover:border-brand-tech/30 transition">
+                                <input type="checkbox" id="check-backup" class="w-4.5 h-4.5 accent-brand-tech rounded" checked>
+                                <span class="text-xs text-slate-600 dark:text-slate-300">Backup em Nuvem</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right results output panel -->
+                <div class="md:col-span-5 bg-white dark:bg-brand-black/55 border border-slate-200 dark:border-white/5 p-6 rounded-lg text-center flex flex-col justify-between h-full min-h-[220px]">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-slate-400 dark:text-slate-550 font-mono">Plano de TI Recomendado</span>
+                        <h4 class="font-display font-bold text-xl text-brand-green mt-2 mb-1" id="est-plan-name">Suporte Standard</h4>
+                        <div class="flex justify-center items-baseline gap-1 mt-3">
+                            <span class="text-xs text-slate-505 dark:text-slate-400 font-mono">Benefício:</span>
+                            <span class="text-sm text-slate-800 dark:text-white font-mono font-medium" id="est-benefit">Atendimento Rápido</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <a href="https://api.whatsapp.com/message/IMRS3ARYMHFDM1?text=Gostaria%20de%20receber%20uma%2520proposta%20personalizada%20de%20suporte." 
+                           id="est-whatsapp-btn"
+                           target="_blank"
+                           class="block w-full text-center bg-brand-tech hover:bg-blue-600 text-white text-xs font-semibold uppercase tracking-wider py-3 rounded-md transition duration-300">
+                            Solicitar Proposta Comercial
+                        </a>
+                        <span class="text-[10px] text-slate-400 dark:text-slate-505 block mt-2">Resposta rápida via WhatsApp corporativo</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (Missão, Visão e Valores) -->
+    <section id="sobre" class="py-24 relative overflow-hidden bg-slate-50 dark:bg-brand-black transition-colors duration-300">
+        <div class="absolute top-1/2 right-1/4 translate-x-1/2 w-80 h-80 rounded-full bg-brand-green/[0.04] dark:bg-brand-green/[0.02] blur-[100px] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left text side -->
+                <div class="lg:col-span-6">
+                    <span class="text-xs font-mono uppercase tracking-widest text-brand-green">Nossa Jornada</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-4 mb-6">
+                        Compromisso com o seu uptime e o sucesso do seu negócio.
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm md:text-base leading-relaxed mb-6">
+                        Fundada em 2017 em Paulínia-SP, a **Center Tech Soluções** nasceu com um objetivo claro: simplificar o suporte de tecnologia para as empresas e profissionais locais. Entendemos que tecnologia lenta ou instável paralisa operações e destrói receitas. 
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm md:text-base leading-relaxed mb-8">
+                        Por isso, operamos no mais alto patamar de agilidade e ética. Cada diagnóstico é embasado em análises de hardware cirúrgicas e cada solução de backup ou rede é projetada sob as melhores práticas mundiais de segurança de TI.
+                    </p>
+
+                    <!-- Interactive Mission, Vision and Values accordion links -->
+                    <div class="flex flex-col gap-4">
+                        <div class="glass-panel p-4 rounded-lg cursor-pointer hover:border-brand-green/30 transition duration-300" onclick="toggleAboutItem('missao')">
+                            <div class="flex items-center justify-between">
+                                <span class="font-display font-medium text-slate-800 dark:text-white text-sm tracking-wide">Nossa Missão</span>
+                                <span class="text-brand-green font-mono" id="missao-arrow">+</span>
+                            </div>
+                            <p class="text-slate-550 dark:text-slate-400 text-xs mt-3 hidden transition-all duration-300" id="missao-text">
+                                Fornecer serviços de manutenção de computadores e suporte de TI de alta qualidade, confiáveis e personalizados, garantindo sistemas eficientes e suporte extremamente ágil para impulsionar o sucesso de nossos clientes.
+                            </p>
+                        </div>
+                        
+                        <div class="glass-panel p-4 rounded-lg cursor-pointer hover:border-brand-green/30 transition duration-300" onclick="toggleAboutItem('visao')">
+                            <div class="flex items-center justify-between">
+                                <span class="font-display font-medium text-slate-800 dark:text-white text-sm tracking-wide">Nossa Visão</span>
+                                <span class="text-brand-green font-mono" id="visao-arrow">+</span>
+                            </div>
+                            <p class="text-slate-550 dark:text-slate-400 text-xs mt-3 hidden transition-all duration-300" id="visao-text">
+                                Ser reconhecida como a principal referência técnica em manutenção corporativa de computadores e infraestrutura em Paulínia-SP e região metropolitana, destacando-se pela excelência, ética, agilidade e inovação.
+                            </p>
+                        </div>
+
+                        <div class="glass-panel p-4 rounded-lg cursor-pointer hover:border-brand-green/30 transition duration-300" onclick="toggleAboutItem('valores')">
+                            <div class="flex items-center justify-between">
+                                <span class="font-display font-medium text-slate-800 dark:text-white text-sm tracking-wide">Nossos Valores</span>
+                                <span class="text-brand-green font-mono" id="valores-arrow">+</span>
+                            </div>
+                            <div class="hidden mt-3 grid grid-cols-2 gap-2 text-xs text-slate-550 dark:text-slate-400" id="valores-text">
+                                <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-green"></span> Qualidade Extrema</div>
+                                <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-green"></span> Confiança Transparente</div>
+                                <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-green"></span> Responsabilidade em Dados</div>
+                                <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-green"></span> Agilidade nos Reparos</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right visual side -->
+                <div class="lg:col-span-6 relative">
+                    <div class="w-full glass-panel aspect-[4/3] rounded-2xl p-6 border border-slate-200 dark:border-white/10 flex flex-col justify-between overflow-hidden group">
+                        <!-- Neon mesh visual inside card -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-green/5 via-transparent to-brand-tech/10 group-hover:opacity-80 transition duration-300 pointer-events-none"></div>
+                        <div class="flex items-center justify-between relative z-10">
+                            <span class="text-xs font-mono tracking-wider text-slate-400 dark:text-slate-500 uppercase">TI Audit / Compliance</span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-brand-green animate-pulse"></span>
+                        </div>
+                        
+                        <!-- Core metrics visualization -->
+                        <div class="my-auto relative z-10">
+                            <div class="text-[52px] sm:text-[64px] font-display font-bold text-slate-900 dark:text-white tracking-tighter leading-none text-glow">99.7%</div>
+                            <div class="text-xs font-mono text-brand-green uppercase tracking-widest mt-2">Taxa de Conectividade e SLA</div>
+                            <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-4 leading-relaxed max-w-sm">
+                                Reduzimos o índice de chamados e paradas técnicas drasticamente logo no primeiro mês de cobertura em contrato.
+                            </p>
+                        </div>
+
+                        <!-- Mini list in container -->
+                        <div class="border-t border-slate-200 dark:border-white/5 pt-4 flex gap-6 relative z-10">
+                            <div class="flex items-center gap-2">
+                                <svg class="w-5 h-5 text-brand-green" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                </svg>
+                                <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Backup Criptografado</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <svg class="w-5 h-5 text-brand-green" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                </svg>
+                                <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Segurança de Rede AD</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Location and Map Section -->
+    <section id="localizacao" class="py-24 bg-slate-100/50 dark:bg-brand-dark/30 border-t border-slate-200 dark:border-white/5 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Information and details -->
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-mono uppercase tracking-widest text-brand-green">Localização Privilegiada</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-4 mb-6">
+                        No coração de Paulínia e região de Campinas.
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm md:text-base leading-relaxed mb-8">
+                        Nossa sede está localizada em posição estratégica em Paulínia, facilitando o envio rápido de técnicos e o recolhimento ou recebimento de hardwares com segurança. Atendemos todo o município e indústrias adjacentes.
+                    </p>
+
+                    <!-- Contact Card Grid -->
+                    <div class="flex flex-col gap-6">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded bg-brand-green/10 flex items-center justify-center text-brand-green shrink-0">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-semibold text-slate-850 dark:text-white text-sm">Endereço Físico</h4>
+                                <p class="text-slate-600 dark:text-slate-400 text-xs mt-1 leading-relaxed">
+                                    R. Sibipiruna, 403 - Sala 3 - Res. Parque das Árvores, Paulínia - SP, 13145-364, Brasil
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded bg-brand-green/10 flex items-center justify-center text-brand-green shrink-0">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-semibold text-slate-850 dark:text-white text-sm">Atendimento por Voz e E-mail</h4>
+                                <p class="text-slate-600 dark:text-slate-400 text-xs mt-1">
+                                    (19) 3874-2422 <span class="text-slate-400 dark:text-slate-600">|</span> suporte@suporteinfo.net
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Maps Interactive Embedding -->
+                <div class="lg:col-span-7">
+                    <div class="w-full h-[350px] sm:h-[450px] rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-2xl relative">
+                        <!-- Custom dark/light responsive overlay styled maps via iframe -->
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3678.868740520119!2d-47.16117658503673!3d-22.751684885090727!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94c8b939f48f430f%3A0x6e76cf00305fc6a5!2sR.%20Sibipiruna%2C%20403%20-%20Residencial%20Parque%20das%20Arvores%2C%20Paul%C3%ADnia%20-%20SP%2C%2013145-364!5e0!3m2!1spt-BR!2sbr!4v1687000000000!5m2!1spt-BR!2sbr" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Localização Center Tech"
+                            class="filter grayscale-[0.2] contrast-[1.0] dark:grayscale dark:invert dark:contrast-[0.9] transition-all duration-300">
+                        </iframe>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive FAQ & Contact Section -->
+    <section id="contato" class="py-24 relative bg-slate-50 dark:bg-brand-black transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+                
+                <!-- FAQ Accordion (Left column) -->
+                <div class="lg:col-span-6 flex flex-col justify-center">
+                    <span class="text-xs font-mono uppercase tracking-widest text-brand-green">Dúvidas Frequentes</span>
+                    <h2 class="font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-4 mb-8">Solucionamos suas dúvidas em segundos.</h2>
+                    
+                    <div class="flex flex-col gap-4">
+                        <div class="border-b border-slate-200 dark:border-white/5 pb-4">
+                            <button onclick="toggleFaq(1)" class="w-full flex items-center justify-between text-left focus:outline-none">
+                                <span class="font-display font-medium text-slate-850 dark:text-white text-base">Quanto tempo demora para concluir o diagnóstico?</span>
+                                <span class="text-brand-green font-mono text-lg" id="faq-toggle-1">+</span>
+                            </button>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mt-3 hidden leading-relaxed" id="faq-answer-1">
+                                A maioria dos diagnósticos de computadores residenciais ou individuais é concluída em até 24/48 horas úteis. Em casos de chamados corporativos de urgência, nossa triagem técnica remota acontece de forma imediata via contrato de suporte.
+                            </p>
+                        </div>
+
+                        <div class="border-b border-slate-200 dark:border-white/5 pb-4">
+                            <button onclick="toggleFaq(2)" class="w-full flex items-center justify-between text-left focus:outline-none">
+                                <span class="font-display font-medium text-slate-850 dark:text-white text-base">O backup em nuvem realmente protege contra vírus Ransomware?</span>
+                                <span class="text-brand-green font-mono text-lg" id="faq-toggle-2">+</span>
+                            </button>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mt-3 hidden leading-relaxed" id="faq-answer-2">
+                                Sim. Nossa solução proprietária de backup em nuvem armazena dados criptografados em repositórios seguros e isolados de gravação contínua. Caso sua estrutura seja infectada, conseguimos restaurar seus arquivos íntegros rapidamente.
+                            </p>
+                        </div>
+
+                        <div class="border-b border-slate-200 dark:border-white/5 pb-4">
+                            <button onclick="toggleFaq(3)" class="w-full flex items-center justify-between text-left focus:outline-none">
+                                <span class="font-display font-medium text-slate-850 dark:text-white text-base">Vocês atendem usuários individuais ou apenas empresas?</span>
+                                <span class="text-brand-green font-mono text-lg" id="faq-toggle-3">+</span>
+                            </button>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mt-3 hidden leading-relaxed" id="faq-answer-3">
+                                Atendemos ambos com a mesma excelência. Oferecemos diagnósticos avulsos e reparos detalhados de computadores, celulares e notebooks para pessoas físicas, além de planos e contratos corporativos robustos para indústrias e comércio.
+                            </p>
+                        </div>
+                        
+                        <div class="border-b border-slate-200 dark:border-white/5 pb-4">
+                            <button onclick="toggleFaq(4)" class="w-full flex items-center justify-between text-left focus:outline-none">
+                                <span class="font-display font-medium text-slate-850 dark:text-white text-base">Como funcionam os chamados avulsos para empresas?</span>
+                                <span class="text-brand-green font-mono text-lg" id="faq-toggle-4">+</span>
+                            </button>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mt-3 hidden leading-relaxed" id="faq-answer-4">
+                                Se sua empresa não possui contrato, você pode solicitar suporte avulso conforme demanda técnica. Realizamos a cobrança baseada no escopo e no tempo gasto pelo engenheiro de campo para solução completa do seu contratempo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- High Conversions Direct Contact Form (Right column) -->
+                <div class="lg:col-span-6">
+                    <div class="w-full glass-panel p-8 sm:p-10 rounded-2xl border border-slate-200 dark:border-white/10 shadow-2xl">
+                        <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white mb-2">Solicitar Suporte On-line</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">Insira seus dados para despacharmos imediatamente um atendimento comercial e técnico especializado para seu caso.</p>
+                        
+                        <!-- Contact form structure configured to submit dynamically with feedback and custom whatsapp redirect -->
+                        <form id="lead-form" class="space-y-5" onsubmit="handleLeadSubmit(event)">
+                            <div>
+                                <label for="form-name" class="block text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Nome ou Razão Social</label>
+                                <input type="text" id="form-name" required class="w-full bg-slate-100 dark:bg-brand-gray border border-slate-200 dark:border-white/5 focus:border-brand-green/50 rounded-md px-4 py-3.5 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none transition duration-200" placeholder="Ex: Lucas Ferreira ou Empresa Ltda">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="form-whatsapp" class="block text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">WhatsApp de Contato</label>
+                                    <input type="tel" id="form-whatsapp" required class="w-full bg-slate-100 dark:bg-brand-gray border border-slate-200 dark:border-white/5 focus:border-brand-green/50 rounded-md px-4 py-3.5 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none transition duration-200" placeholder="(19) 99999-9999">
+                                </div>
+                                <div>
+                                    <label for="form-demand" class="block text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Serviço Desejado</label>
+                                    <select id="form-demand" class="w-full bg-slate-100 dark:bg-brand-gray border border-slate-200 dark:border-white/5 focus:border-brand-green/50 rounded-md px-4 py-3.5 text-sm text-slate-500 dark:text-slate-400 focus:outline-none transition duration-200">
+                                        <option value="Suporte Empresarial">Suporte Empresarial</option>
+                                        <option value="Manutenção de Computadores">Manutenção de Computadores</option>
+                                        <option value="Servidores e Redes">Servidores e Redes</option>
+                                        <option value="Backup em Nuvem">Backup em Nuvem</option>
+                                        <option value="Outros">Outro Serviço</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="form-msg" class="block text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Descrição Curta da Situação</label>
+                                <textarea id="form-msg" rows="3" required class="w-full bg-slate-100 dark:bg-brand-gray border border-slate-200 dark:border-white/5 focus:border-brand-green/50 rounded-md px-4 py-3.5 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none transition duration-200 resize-none" placeholder="Ex: Meu servidor de arquivos não inicializa após oscilação de energia..."></textarea>
+                            </div>
+
+                            <!-- Big Action CTA Trigger Button -->
+                            <button type="submit" class="w-full bg-brand-green hover:bg-emerald-500 text-brand-black font-bold uppercase tracking-wider py-4 rounded-md transition duration-300 flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                </svg>
+                                Despachar no WhatsApp
+                            </button>
+                            <span class="block text-center text-[11px] text-slate-550">Ao clicar, nosso formulário integrará os detalhes e abrirá o WhatsApp para agendamento.</span>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-slate-100 dark:bg-[#050505] border-t border-slate-200 dark:border-white/5 pt-16 pb-8 relative transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 border-b border-slate-200 dark:border-white/5 pb-16">
+            
+            <!-- Column 1: Brand Info -->
+            <div class="md:col-span-5 flex flex-col gap-6">
+                <a href="#inicio" class="flex items-center gap-3">
+                    <img src="https://images.builderservices.io/s/cdn/v1.0/i/m?url=https%3A%2F%2Fstorage.googleapis.com%2Fproduction-hostgator-brasil-v1-0-0%2F570%2F1625570%2FZ2lvzAEs%2Fdc432f30720c402f8955601e596601a4&methods=resize%2C500%2C5000" alt="Center Tech" class="w-10 h-10 object-contain rounded-lg shadow-sm dark:brightness-110">
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-xl tracking-wider text-slate-900 dark:text-white">CENTER TECH</span>
+                        <span class="text-[10px] tracking-[0.2em] uppercase text-brand-green font-medium">Soluções em TI</span>
+                    </div>
+                </a>
+                <p class="text-slate-550 dark:text-slate-500 text-xs sm:text-sm leading-relaxed max-w-sm">
+                    Aliamos inteligência operacional, segurança em computação em nuvem e suporte de alta precisão para manter suas máquinas em desempenho absoluto.
+                </p>
+                
+                <!-- Social Media Badges -->
+                <div class="flex gap-4">
+                    <a href="https://www.facebook.com/centertechsuporte" target="_blank" rel="noopener" class="w-10 h-10 rounded-full border border-slate-300 dark:border-white/5 hover:border-brand-green/40 hover:bg-slate-200 dark:hover:bg-brand-green/5 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-brand-green dark:hover:text-brand-green transition" aria-label="Acompanhe o Facebook">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                            <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/centertechinfo/" target="_blank" rel="noopener" class="w-10 h-10 rounded-full border border-slate-300 dark:border-white/5 hover:border-brand-green/40 hover:bg-slate-200 dark:hover:bg-brand-green/5 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-brand-green dark:hover:text-brand-green transition" aria-label="Acompanhe o Instagram">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Column 2: Sitemap Links -->
+            <div class="md:col-span-3 flex flex-col gap-4">
+                <span class="text-xs font-mono uppercase tracking-widest text-slate-900 dark:text-white">Mapa do Site</span>
+                <nav class="flex flex-col gap-2.5 text-sm">
+                    <a href="#inicio" class="text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition">Início</a>
+                    <a href="#servicos" class="text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition">Nossos Serviços</a>
+                    <a href="#clientes" class="text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition">Nossos Clientes</a>
+                    <a href="#sobre" class="text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition">Quem Somos</a>
+                    <a href="#localizacao" class="text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition">Localização</a>
+                    <a href="#contato" class="text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition">Fale Conosco</a>
+                </nav>
+            </div>
+
+            <!-- Column 3: Tech Compliance summary -->
+            <div class="md:col-span-4 flex flex-col gap-4">
+                <span class="text-xs font-mono uppercase tracking-widest text-slate-900 dark:text-white">Segurança & Conformidade</span>
+                <p class="text-slate-550 dark:text-slate-505 text-xs leading-relaxed">
+                    Nossas estruturas de servidores de backup e hospedagem atuam em conformidade com as exigências técnicas de criptografia de ponta e redundância total de servidores ativos (SLA elevado).
+                </p>
+                <div class="flex items-center gap-2 mt-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-green animate-pulse"></span>
+                    <span class="text-[10px] font-mono uppercase tracking-wider text-brand-green">Todos os sistemas operando normalmente</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 pt-8 flex flex-col sm:flex-row justify-center items-center gap-4">
+            <span class="text-slate-500 dark:text-slate-600 text-xs text-center sm:text-left">
+                Por João Leite © 2026 Center Tech – Soluções em Tecnologia. Todos os direitos reservados.
+            </span>
+        </div>
+    </footer>
+
+
+    <!-- Custom JavaScript Interactions -->
+    <script>
+        // DOM Elements
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconPath = document.getElementById('menu-icon-path');
+
+        // Navigation Menu actions
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenu.classList.remove('flex');
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+
+        // Dynamic Premium Theme switcher
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                showToast("Tema claro ativado.");
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                showToast("Tema escuro ativado.");
+            }
+        }
+
+        // Toast message engine (no native alerts)
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            toast.className = `glass-panel px-4 py-3.5 rounded-lg shadow-xl text-xs font-medium flex items-center justify-between pointer-events-auto transition duration-300 transform translate-y-2 opacity-0 border border-brand-green/30`;
+            
+            let color = 'text-brand-green';
+            if (type === 'error') {
+                color = 'text-red-400';
+                toast.style.borderColor = 'rgba(248, 113, 113, 0.3)';
+            }
+            
+            toast.innerHTML = `
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-brand-green animate-pulse"></span>
+                    <span class="text-slate-700 dark:text-slate-300">${message}</span>
+                </div>
+                <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 ml-4">✕</button>
+            `;
+            
+            container.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+            
+            // Auto destroy after 5 seconds
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 5000);
+        }
+
+        // About interactive section accordion triggers
+        function toggleAboutItem(item) {
+            const items = ['missao', 'visao', 'valores'];
+            items.forEach(i => {
+                const textEl = document.getElementById(`${i}-text`);
+                const arrowEl = document.getElementById(`${i}-arrow`);
+                if (i === item) {
+                    textEl.classList.toggle('hidden');
+                    arrowEl.innerText = textEl.classList.contains('hidden') ? '+' : '-';
+                } else {
+                    textEl.classList.add('hidden');
+                    arrowEl.innerText = '+';
+                }
+            });
+        }
+
+        // Custom FAQ accordion dynamic trigger
+        function toggleFaq(id) {
+            for (let i = 1; i <= 4; i++) {
+                const ans = document.getElementById(`faq-answer-${i}`);
+                const toggle = document.getElementById(`faq-toggle-${i}`);
+                if (i === id) {
+                    ans.classList.toggle('hidden');
+                    toggle.innerText = ans.classList.contains('hidden') ? '+' : '-';
+                } else {
+                    ans.classList.add('hidden');
+                    toggle.innerText = '+';
+                }
+            }
+        }
+
+        // Interactive diagnostic terminal state machine with fixed DOM reset and cancellation
+        let isTerminalRunning = false;
+        let triageTimeout = null;
+        
+        function runTriage(symptom) {
+            if (isTerminalRunning) return;
+            isTerminalRunning = true;
+            
+            const terminalLogs = document.getElementById('terminal-logs');
+            const optionsPanel = document.getElementById('terminal-options');
+            const resetBtn = document.getElementById('terminal-reset-btn');
+            
+            // Clear selections immediately
+            optionsPanel.style.display = 'none';
+            resetBtn.classList.remove('hidden');
+            
+            const logLines = {
+                lentidao: [
+                    "Analizando registros de hardware remotos...",
+                    "[INFO] Localizando computadores conectados...",
+                    "[WARN] Sobrecarga térmica em CPU detectada (Pasta térmica seca/obstrução).",
+                    "[WARN] Baixo desempenho em disco rígido antigo. IOPS limitados.",
+                    "[ENG-REC] Recomendado: Upgrade de SSD e Limpeza física com troca de pasta térmica de prata.",
+                    "[SUGESTÃO] Pressione abaixo para enviar os logs e agendar manutenção."
+                ],
+                rede: [
+                    "Disparando teste ICMP estruturado na topologia local...",
+                    "[INFO] Escaneando canais de sinal Wi-Fi e portas de Rack...",
+                    "[WARN] Colisão excessiva de pacotes de dados. Roteador corporativo sobrecarregado.",
+                    "[WARN] Cabeamento sem identificação estruturada (Sinal sofrendo atenuação).",
+                    "[ENG-REC] Recomendado: Redesenho de topologia Wi-Fi Mesh e identificação de cabos.",
+                    "[SUGESTÃO] Envie os logs para despacharmos um engenheiro de rede."
+                ],
+                backup: [
+                    "Iniciando escaneamento de rotinas de proteção de dados...",
+                    "[INFO] Verificando backups locais em HD externo comum...",
+                    "[FAIL] Roteamento de backup desprotegido. Alta vulnerabilidade a Ransomware.",
+                    "[FAIL] Zero rotinas automáticas de armazenamento externo em nuvem.",
+                    "[ENG-REC] Recomendado: Instalação imediata do Backup em Nuvem Criptografado Center Tech.",
+                    "[SUGESTÃO] Fale com o suporte técnico para blindar seus bancos de dados."
+                ],
+                empresa: [
+                    "Avaliando compliance de servidores locais...",
+                    "[INFO] Conectando ao Active Directory (AD) e verificando DNS corporativo...",
+                    "[WARN] Falha de sincronia e poluição de cache de conexões de usuários no AD.",
+                    "[WARN] Risco elevado de downtime por falta de monitoramento preventivo mensal.",
+                    "[ENG-REC] Recomendado: Contrato de Manutenção Mensal e Suporte Preventivo Técnico.",
+                    "[SUGESTÃO] Fale com o especialista corporativo via WhatsApp."
+                ]
+            };
+
+            const selectedLogs = logLines[symptom];
+            let index = 0;
+
+            function printLine() {
+                if (index < selectedLogs.length) {
+                    const line = document.createElement('p');
+                    if (selectedLogs[index].includes('[WARN]') || selectedLogs[index].includes('[FAIL]')) {
+                        line.className = 'text-red-500 dark:text-red-400';
+                    } else if (selectedLogs[index].includes('[ENG-REC]') || selectedLogs[index].includes('[OK]')) {
+                        line.className = 'text-brand-green font-semibold';
+                    } else {
+                        line.className = 'text-slate-500 dark:text-slate-400';
+                    }
+                    line.innerText = selectedLogs[index];
+                    terminalLogs.appendChild(line);
+                    
+                    const terminalBody = document.getElementById('terminal-body');
+                    terminalBody.scrollTop = terminalBody.scrollHeight;
+                    index++;
+                    triageTimeout = setTimeout(printLine, 650);
+                } else {
+                    // Output WhatsApp Call to Action
+                    const ctaLink = document.createElement('a');
+                    let messageText = encodeURIComponent(`Olá! Fiz a triagem no simulador da Center Tech para Lentidão e gostaria de agendar uma manutenção.`);
+                    if (symptom === 'rede') messageText = encodeURIComponent(`Olá! Fiz a triagem no site para Redes e preciso de uma visita técnica.`);
+                    if (symptom === 'backup') messageText = encodeURIComponent(`Olá! Fiz a triagem no site para Backup e quero blindar minha base de dados.`);
+                    if (symptom === 'empresa') messageText = encodeURIComponent(`Olá! Fiz a triagem e gostaria de uma cotação para contrato corporativo de TI.`);
+
+                    ctaLink.href = `https://api.whatsapp.com/message/IMRS3ARYMHFDM1?text=${messageText}`;
+                    ctaLink.target = '_blank';
+                    ctaLink.className = 'mt-3 block text-center bg-brand-green text-brand-black hover:bg-emerald-500 font-bold py-3.5 rounded-md text-xs uppercase tracking-wider transition-all duration-300 transform scale-95 opacity-0 animate-bounce duration-1000';
+                    ctaLink.innerText = 'Enviar Triage p/ Técnico de Plantão';
+                    ctaLink.style.opacity = '1';
+                    ctaLink.style.transform = 'scale(1)';
+                    
+                    terminalLogs.appendChild(ctaLink);
+                    
+                    const terminalBody = document.getElementById('terminal-body');
+                    terminalBody.scrollTop = terminalBody.scrollHeight;
+                    isTerminalRunning = false;
+                }
+            }
+
+            printLine();
+        }
+
+        // Correção de reset de terminal para evitar deleção da árvore de botões do DOM e conflitos de concorrência
+        function resetTerminal() {
+            if (triageTimeout) {
+                clearTimeout(triageTimeout);
+                triageTimeout = null;
+            }
+            isTerminalRunning = false;
+            
+            const terminalLogs = document.getElementById('terminal-logs');
+            const optionsPanel = document.getElementById('terminal-options');
+            const resetBtn = document.getElementById('terminal-reset-btn');
+
+            // Limpa apenas o container dinâmico de logs, preservando a div optionsPanel intacta
+            terminalLogs.innerHTML = `
+                <p class="text-slate-400 dark:text-slate-500"># Iniciando simulador de triagem Center Tech v1.9...</p>
+                <p class="text-brand-green">[OK] Módulos de engenharia computacional carregados.</p>
+                <p class="text-slate-650 dark:text-slate-400">Escolha o seu principal obstáculo atual abaixo:</p>
+            `;
+            
+            // Restaura as opções visuais na tela
+            optionsPanel.style.display = 'grid';
+            resetBtn.classList.add('hidden');
+        }
+
+        // Live Dynamic Support Pricing Estimator
+        const slider = document.getElementById('machines-slider');
+        const countDisplay = document.getElementById('machines-val');
+        const planName = document.getElementById('est-plan-name');
+        const benefit = document.getElementById('est-benefit');
+        const servCheck = document.getElementById('check-servidores');
+        const backCheck = document.getElementById('check-backup');
+        const estBtn = document.getElementById('est-whatsapp-btn');
+
+        function updateEstimator() {
+            const count = parseInt(slider.value);
+            countDisplay.innerText = `${count} ${count > 1 ? 'unidades' : 'unidade'}`;
+            
+            let plan = 'Suporte Start';
+            let mainBenefit = 'Acesso Remoto Rápido';
+            
+            if (count > 5 && count <= 15) {
+                plan = 'Suporte Professional';
+                mainBenefit = 'Backup Nuvem + Visita Preventiva';
+            } else if (count > 15) {
+                plan = 'Suporte Enterprise SLA';
+                mainBenefit = 'Engenheiro de Campo Dedicado';
+            }
+
+            // Modifier labels if servers/backups checked
+            if (servCheck.checked && backCheck.checked) {
+                mainBenefit = 'Suporte Completo & Redundância';
+            } else if (servCheck.checked) {
+                plan = plan + ' + AD Admin';
+            }
+
+            planName.innerText = plan;
+            benefit.innerText = mainBenefit;
+
+            // Update dynamically generated high-converting custom message
+            const details = `Olá, utilizei o estimador e tenho ${count} máquinas, ${servCheck.checked ? 'com servidores' : 'sem servidores'} e ${backCheck.checked ? 'desejo backup' : 'não preciso de backup'}. Gostaria de agendar uma consultoria técnica comercial.`;
+            estBtn.href = `https://api.whatsapp.com/message/IMRS3ARYMHFDM1?text=${encodeURIComponent(details)}`;
+        }
+
+        slider.addEventListener('input', updateEstimator);
+        servCheck.addEventListener('change', updateEstimator);
+        backCheck.addEventListener('change', updateEstimator);
+        
+        // Initial call
+        updateEstimator();
+
+        // Contact Lead Submit Form Handler with WhatsApp Integration redirection
+        function handleLeadSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('form-name').value;
+            const whatsapp = document.getElementById('form-whatsapp').value;
+            const demand = document.getElementById('form-demand').value;
+            const msg = document.getElementById('form-msg').value;
+
+            showToast("Integrando dados corporativos... Abrindo chat de suporte.");
+
+            const fullText = `Olá Center Tech! Me chamo ${name}. Meu número de contato é ${whatsapp}. Preciso de suporte técnico sobre ${demand}.\nSituação detalhada: ${msg}`;
+            
+            // Wait brief moment for toast simulation
+            setTimeout(() => {
+                window.open(`https://api.whatsapp.com/message/IMRS3ARYMHFDM1?text=${encodeURIComponent(fullText)}`, '_blank');
+            }, 800);
+        }
+    </script>
+</body>
+</html>
